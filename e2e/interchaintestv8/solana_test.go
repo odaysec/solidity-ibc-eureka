@@ -873,8 +873,8 @@ func (s *IbcEurekaSolanaTestSuite) Test_CosmosToSolanaTransfer() {
 // Helpers
 
 func (s *IbcEurekaSolanaTestSuite) deploySolanaProgram(ctx context.Context, programName string) solanago.PublicKey {
-	// Use standard Anchor paths
-	keypairPath := fmt.Sprintf("target/deploy/%s-keypair.json", programName)
+	// Use standard Anchor paths relative to repo root
+	keypairPath := fmt.Sprintf("programs/solana/target/deploy/%s-keypair.json", programName)
 	walletPath := "" // AnchorDeploy will use default wallet
 
 	programID, err := solana.DeployProgram(ctx, programName, keypairPath, walletPath, s.T().Logf)
